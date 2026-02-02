@@ -10,10 +10,9 @@ import java.util.Set;
 
 @Mapper(
         componentModel = MappingConstants.ComponentModel.SPRING,
-        implementationName = "TranslationControllerMapperImpl",
         unmappedTargetPolicy = ReportingPolicy.IGNORE
 )
-public abstract class TranslationMapper {
-    public abstract TranslationDto toDto(Translation serviceModel);
+public abstract class TranslationControllerMapper {
+    public abstract TranslationDto toDto(Translation translation);
     public abstract Set<TranslationDto> toDtoSet(Set<Translation> translations);
 }

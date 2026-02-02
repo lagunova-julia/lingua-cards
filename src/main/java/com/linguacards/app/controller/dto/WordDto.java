@@ -2,16 +2,14 @@ package com.linguacards.app.controller.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.Getter;
 
 import java.util.List;
 
-@Data
+@Getter
 @Builder
 @AllArgsConstructor
-@NoArgsConstructor
 public class WordDto {
-    private String text;
-    private List<TranslationDto> translations;
+    private final String text;
+    private final List<TranslationDto> translations;
 }

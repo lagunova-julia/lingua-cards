@@ -2,13 +2,12 @@ package com.linguacards.app.controller.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.Getter;
 
-@Data
+@Getter
 @Builder
 @AllArgsConstructor
-@NoArgsConstructor
 public class TranslationDto {
-    private String translation;
+    private final String text;
+    private final String languageCode;
 }

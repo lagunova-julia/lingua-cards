@@ -1,19 +1,45 @@
 package com.linguacards.app.repository;
 
-import com.linguacards.app.entity.LanguageEntity;
-import org.springframework.data.jdbc.repository.query.Query;
-import org.springframework.data.repository.CrudRepository;
-import org.springframework.data.repository.query.Param;
+import com.linguacards.app.repository.entity.LanguageEntity;
+import lombok.AllArgsConstructor;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
-public interface LanguageRepository extends CrudRepository<LanguageEntity, Long> {
-//    @Query("SELECT * FROM languages WHERE code = :code")
-//    Optional<LanguageEntity> findByCode(String code);
+@Repository
+@AllArgsConstructor
+public class LanguageRepository {
+    private final NamedParameterJdbcTemplate jdbcTemplate;
 
-    List<LanguageEntity> findAll();
+    public List<LanguageEntity> findAll() {
+        String sql = "SELECT * FROM languages";
 
-    @Query("SELECT * FROM languages WHERE code = :code")
-    Optional<LanguageEntity> findByCode(@Param("code") String code);
+        RowMapper<LanguageEntity> rowMapper = (rs, rowNum) ->
+                new LanguageEntity(
+                        rs.getLong("id"),
+                        rs.getString("code"),
+                        rs.getString("name")
+                );
+
+        return jdbcTemplate.query(sql, rowMapper);
+    }
+
+    public Optional<LanguageEntity> findById(Long id) {
+        String sql = "SELECT * FROM languages WHERE id = :id";
+        Map<String, Object> params = Map.of("id", id);
+
+        RowMapper<LanguageEntity> rowMapper = (rs, rowNum) ->
+                new LanguageEntity(
+                        rs.getLong("id"),
+                        rs.getString("code"),
+                        rs.getString("name")
+                );
+
+        List<LanguageEntity> result = jdbcTemplate.query(sql, params, rowMapper);
+        return result.stream().findFirst();
+    }
 }

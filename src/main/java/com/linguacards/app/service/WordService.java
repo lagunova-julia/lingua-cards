@@ -1,35 +1,40 @@
 package com.linguacards.app.service;
 
-import com.linguacards.app.entity.WordEntity;
-import com.linguacards.app.exception.ResourceNotFoundException;
+import com.linguacards.app.repository.TranslationRepository;
+import com.linguacards.app.repository.entity.TranslationEntity;
+import com.linguacards.app.repository.entity.WordEntity;
 import com.linguacards.app.repository.WordRepository;
-import com.linguacards.app.service.mapper.WordMapper;
+import com.linguacards.app.service.mapper.TranslationServiceMapper;
+import com.linguacards.app.service.mapper.WordServiceMapper;
 import com.linguacards.app.service.models.Word;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Slf4j
 public class WordService {
     private final WordRepository wordRepository;
-    private final WordMapper wordMapper;
+    private final TranslationRepository translationRepository;
+    private final WordServiceMapper wordMapper;
+    private final TranslationServiceMapper translationServiceMapper;
 
     public List<Word> getAll() {
         List<WordEntity> wordEntities = wordRepository.findAll();
         return wordEntities.stream()
-                .map(wordMapper::toServiceModel)
+                .map(entity -> {
+                    Word word = wordMapper.toModel(entity);
+                    List<TranslationEntity> translationEntities = translationRepository
+                            .findByWordId(entity.id());
+
+                    translationEntities.forEach(transEntity ->
+                            word.getTranslations().add(translationServiceMapper.toModel(transEntity))
+                    );
+
+                    return word;
+                })
                 .toList();
     }
 
-    public Word getById(@PathVariable Long id) {
-        var word = wordRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Not Found: " + id));
-
-        return wordMapper.toServiceModel(word);
-    }
 }

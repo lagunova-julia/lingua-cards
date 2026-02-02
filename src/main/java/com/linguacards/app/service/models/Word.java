@@ -1,23 +1,18 @@
 package com.linguacards.app.service.models;
 
-import com.linguacards.app.entity.TranslationEntity;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.Getter;
 
 import java.util.HashSet;
 import java.util.Set;
 
-@Data
+@Getter
 @Builder
 @AllArgsConstructor
-@NoArgsConstructor
 public class Word {
-    private long id;
-
-    private String text;
-    private long languageId;
-
-    private Set<Translation> translations = new HashSet<>();
+    private final long id;
+    private final String text;
+    private final String languageCode;
+    private final Set<Translation> translations = new HashSet<>();
 }
